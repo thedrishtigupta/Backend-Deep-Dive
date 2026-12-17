@@ -5,19 +5,7 @@
  * Compare it with the results from 3-promise-all.js
  */
 
-function wait1(t) {
-    return new Promise(function (resolve) {
-        setTimeout(resolve, t);
-    })
-}
-
-function wait2(t) {
-    return new Promise(function (resolve) {
-        setTimeout(resolve, t);
-    })
-}
-
-function wait3(t) {
+function wait(t) {
     return new Promise(function (resolve) {
         setTimeout(resolve, t);
     })
@@ -26,9 +14,9 @@ function wait3(t) {
 function calculateTime(t1, t2, t3) {
     const start = Date.now();
 
-    return wait1(t1)
-        .then(() => wait2(t2))
-        .then(() => wait3(t3))
+    return wait(t1)
+        .then(() => wait(t2))
+        .then(() => wait(t3))
         .then(() => Date.now() - start);
 }
 
