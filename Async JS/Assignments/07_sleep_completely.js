@@ -4,12 +4,27 @@
  * the function should return a promise just like before
  */
 
-// function sleep(milliseconds) {
-// }
+function sleep(milliseconds) {
+    return new Promise(function (resolve) {
 
-// module.exports = sleep;
+        const start = Date.now();
 
-const n = new Promise(function (resolve) {
-    resolve();
-    console.log(n);
-})
+        while (Date.now() - start < milliseconds) {
+            // busy-wait loop
+        }
+
+        resolve();
+    });
+}
+
+console.log("before sleep");
+
+let ans = sleep(3000);
+
+ans.then(() => {
+    console.log("Sleep completed!");
+});
+
+console.log("(after 3 seconds)");
+
+
