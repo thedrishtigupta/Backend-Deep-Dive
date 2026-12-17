@@ -10,12 +10,23 @@ function wait(n) {
     })
 }
 
-const ans = wait(1000);
+let ans = wait(1000);
 console.log(ans);
 
 ans.then(function () {
     console.log("Timeout is done!");
 })
+
+async function main() {
+    let ans = wait(1000);
+    console.log(ans);
+
+    await ans;
+
+    console.log("Timeout is done!");
+}
+
+main();
 
 
 //module.exports = wait;
